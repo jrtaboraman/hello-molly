@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
@@ -10,11 +11,16 @@ import {
   Upload,
   Send,
 } from "lucide-react";
+import CustomerForm from "@/components/custom-form";
+import { Dialog } from "@/components/ui/dialog";
 
 //import CustomerForm from '@/components/custom-form'
 export default function DeveloperTest() {
+  const [open, setOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-linear-to-br from-primary/5 via-background to-accent/5">
+      
       {/**dialog for the contact us form */}
       {/* <CustomerForm /> */}
       {/* Header */}
@@ -29,8 +35,14 @@ export default function DeveloperTest() {
                 Technical Assessment Challenge
               </p>
             </div>
-            {/**this button could open the contact us form in a dialog */}
-            <Button variant="outline" size="lg" className="gap-2">
+
+             {/**this button could open the contact us form in a dialog */}
+            <Button
+              variant="outline"
+              size="lg"
+              className="gap-2"
+              onClick={() => setOpen(true)}
+            >
               <FileText className="h-5 w-5" />
               Contact Us Form
             </Button>
@@ -342,6 +354,20 @@ export default function DeveloperTest() {
           </Card>
         </div>
       </main>
+
+      {/* ✅ MODAL FOR CONTACT US FORM */}
+      <Dialog open={open} onClose={() => setOpen(false)}>
+        <button
+          onClick={() => setOpen(false)}
+          className="absolute top-3 right-4 text-gray-500 text-lg"
+        >
+          ✕
+        </button>
+
+        <h2 className="text-xl font-bold mb-4">Contact Us</h2>
+        <CustomerForm />
+      </Dialog>
+
     </div>
   );
 }
